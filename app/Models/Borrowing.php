@@ -1,0 +1,18 @@
+<?php
+namespace App\Models;
+use Illuminate\Database\Eloquent\Model;
+
+class Borrowing extends Model
+{
+    protected $fillable = ['student_id', 'book_id', 'borrowed_date', 'due_date', 'returned_date', 'status'];
+
+    public function student()
+    {
+        return $this->belongsTo(Student::class);
+    }
+
+    public function book()
+    {
+        return $this->belongsTo(Book::class);
+    }
+}
